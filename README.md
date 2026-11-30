@@ -1,44 +1,161 @@
 
 # GridPulse
 
-## Weather-Aware Electricity Demand Forecasting and
-Peak-Stress Prediction for Ontario's Power Grid
+## Weather-Aware Electricity Demand Forecasting for Ontario
 
-### Overview
+GridPulse is a machine learning project focused on forecasting hourly electricity demand in Ontario and examining periods of unusually high demand.
 
-GridPulse is an applied machine-learning project
-designed to forecast hourly electricity demand in
-Ontario and identify periods of unusually high demand.
+The project combines historical electricity demand, archived weather forecasts, and calendar information to investigate how weather and demand patterns can improve short-term forecasting accuracy.
 
-The project combines historical electricity demand,
-weather information, and calendar features to support
-data-driven electricity system planning.
+The current work focuses on developing and evaluating a weather-aware forecasting model against simple historical baselines.
 
-### Project Objectives
+## Project Objectives
 
-1. Forecast hourly electricity demand over a
-   24-hour prediction horizon.
-2. Identify periods of exceptionally high demand.
-3. Compare forecasting models against simple baselines.
-4. Explain important demand drivers.
-5. Develop an interactive visualization dashboard.
+1. Forecast Ontario's hourly electricity demand using historical demand, weather, and calendar features.
+2. Identify periods of unusually high electricity demand and evaluate forecasting performance during those periods.
+3. Compare machine learning models with simple forecasting baselines.
+4. Examine the relationship between weather conditions, seasonal patterns, and electricity demand.
+5. Develop an interactive dashboard for exploring demand patterns and forecasting results.
 
-### Data Sources
+## Data Sources
 
-- Independent Electricity System Operator (IESO)
-- Open-Meteo Historical Weather API
+**Electricity demand**
 
-### Planned Technologies
+Historical hourly electricity demand data were obtained from the [Independent Electricity System Operator (IESO)](https://www.ieso.ca/).
 
-Python, Pandas, NumPy, DuckDB, scikit-learn,
-XGBoost, SHAP, Streamlit, Git and GitHub.
+The analysis covers 2023 through 2025.
 
-### Project Status
+**Weather data**
 
-In development. Environment and repository setup in progress.
+Historical weather information and archived Global Forecast System (GFS) forecasts were accessed through [Open-Meteo](https://open-meteo.com/).
 
-### Reproducibility
+Toronto weather observations and forecasts were used as a proxy for weather conditions affecting Ontario's electricity demand.
 
-Dataset preparation, dependency installation, and
-model execution instructions will be documented
-as the project progresses.
+## Tools and Technologies
+
+The current analysis uses Python, pandas, NumPy, scikit-learn, Matplotlib, and the holidays library.
+
+Git and GitHub are used for version control. The repository includes scripts for data preparation, exploratory analysis, feature engineering, model development, and evaluation.
+
+## Forecasting Methodology
+
+The forecasting workflow was developed in stages, beginning with historical-demand baselines and progressing to models incorporating calendar and weather information.
+
+The final selected model is a Ridge Regression model that uses archived GFS temperature forecasts and an interaction feature representing winter heating demand.
+
+The dataset was divided chronologically:
+
+| Period | Purpose |
+|---|---|
+| 2023 | Model training |
+| 2024 | Model development and validation |
+| 2025 | Independent evaluation |
+
+Model selection was completed before the 2025 test results were examined. The selected model was then evaluated on the 2025 data without retraining.
+
+### Model Features
+
+The selected model uses:
+
+- Historical electricity demand at 24, 48, and 168-hour lags
+- Previous calendar-day mean demand
+- Hour of day, day of week, and month
+- Ontario public holidays
+- Heating and cooling degree-hours derived from forecast temperature
+- An interaction feature representing winter heating demand
+
+These features capture recurring demand patterns while allowing temperature forecasts to contribute to the prediction.
+
+## Independent 2025 Evaluation
+
+The selected model was evaluated against a previous-day demand baseline using 8,733 eligible hourly observations from 2025.
+
+### Overall Forecasting Performance
+
+| Metric | Previous-Day Baseline | Weather-Aware Ridge |
+|---|---:|---:|
+| MAE (MW) | 759.11 | **566.13** |
+| RMSE (MW) | 1,031.49 | **731.79** |
+| Mean signed error (MW) | +7.05 | +279.67 |
+
+The weather-aware Ridge model achieved a **25.42% reduction in mean absolute error (MAE)** compared with the previous-day baseline.
+
+The improvement was also reflected in RMSE, indicating a reduction in larger forecasting errors.
+
+However, the positive mean signed error shows that the model tended to underestimate actual demand. This is an important limitation, particularly during high-demand periods.
+
+### Performance During High-Demand Hours
+
+High-demand hours were defined using a threshold of 19,221.45 MW, established from the development data before the independent evaluation.
+
+The 2025 test period contained 1,344 observations above this threshold.
+
+| Metric | Previous-Day Baseline | Weather-Aware Ridge |
+|---|---:|---:|
+| High-demand MAE (MW) | 862.59 | **823.58** |
+| High-demand RMSE (MW) | 1,169.78 | **1,017.72** |
+| High-demand bias (MW) | +416.07 | +728.05 |
+
+The weather-aware model reduced both MAE and RMSE during high-demand periods, although the improvement in MAE was smaller than that observed across the full test set.
+
+The model underestimated actual demand in **86.01% of high-demand hours**.
+
+This suggests that while the selected features improve overall forecasting accuracy, the model remains less reliable when demand is unusually high.
+
+## Data Quality and Evaluation
+
+Data quality checks were performed before model development and evaluation.
+
+The original IESO demand data for 2025 contained one missing hourly observation:
+
+**May 1, 2025, Hour Ending 1 (HE1).**
+
+Rather than replacing the missing demand value with an estimated measurement, the dataset retains a placeholder record identifying the missing observation.
+
+Since lag-based features require historical demand values, this missing observation also affects subsequent feature calculations.
+
+A total of 27 hourly positions were excluded from the independent evaluation, leaving 8,733 eligible observations.
+
+The selected model was frozen before examining the 2025 prediction errors. The original independent-test predictions and evaluation metrics were preserved for reference.
+
+## Limitations
+
+The results should be interpreted in the context of several limitations.
+
+**Geographic representation:** Toronto weather data are used as a proxy for conditions across Ontario. This does not fully represent regional weather differences or their effects on electricity demand.
+
+**Weather forecast timing:** The archived GFS inputs represent approximately 24-hour-lead forecasts. They do not establish a verified single daily forecast issuance schedule.
+
+**High-demand forecasting:** Despite improvements in overall accuracy, the model systematically underpredicts many high-demand observations.
+
+**Operational readiness:** The evaluation is retrospective. Additional work would be required to verify data availability at forecast issuance time and establish a reliable operational forecasting process.
+
+The project therefore demonstrates a weather-aware forecasting approach rather than a deployed electricity demand forecasting system.
+
+## Results and Supporting Files
+
+The repository includes the original independent-test results and supporting analyses.
+
+- [Independent 2025 Test Report](reports/independent_test/independent_test_report_2025.md)
+- [Original Test Metrics](reports/independent_test/metrics_2025.json)
+- [Independent Test Predictions](reports/independent_test/predictions_2025.csv)
+
+Figures illustrating the relationship between temperature and electricity demand, including seasonal effects, are available in [`reports/figures/`](reports/figures/).
+
+Source scripts for data preparation, model development, and evaluation are available in [`src/`](src/).
+
+## Reproducibility
+
+The analysis was developed using Python 3.13. The Python dependencies used by the source scripts are specified in [`requirements.txt`](requirements.txt).
+
+The repository includes the code for data preparation, feature engineering, exploratory analysis, model development, and evaluation. Raw and processed datasets, intermediate data products, and serialized models are excluded from version control.
+
+The analysis uses publicly available IESO electricity demand data and archived GFS forecasts accessed through Open-Meteo.
+
+Reproducing the complete analysis requires obtaining the source datasets, preparing the historical demand and weather features, and fitting the selected model using the development data.
+
+The original 2025 independent-test predictions, metrics, and evaluation report are retained in [`reports/independent_test/`](reports/independent_test/). These provide a record of the reported results without requiring access to the serialized model.
+
+Reproduction may be affected by changes in external data availability, archived forecast coverage, or software dependencies.
+
+The reported performance reflects a retrospective forecasting experiment and should not be interpreted as verified operational day-ahead forecasting performance.

@@ -1,0 +1,48 @@
+{
+    "evaluation": "First independent 2025 test",
+    "evaluated_at_utc": "2026-11-30T20:57:11.857783+00:00",
+    "model_name": "Ridge GFS Winter Interaction",
+    "model_sha256": "ad2e9e518ebdba9da4943d0368cfe1b8a6aea5ec2d4f127979fba580fde67469",
+    "training_year": 2023,
+    "development_validation_year": 2024,
+    "independent_test_year": 2025,
+    "eligible_test_observations": 8733,
+    "excluded_test_observations": 27,
+    "high_demand_threshold_mw": 19221.45,
+    "previous_day_baseline": {
+        "observations": 8733,
+        "MAE_MW": 759.1127905645253,
+        "RMSE_MW": 1031.494900501538,
+        "Bias_MW": 7.050269094240238,
+        "Underprediction_Percent": 49.53624184129165
+    },
+    "frozen_ridge_model": {
+        "observations": 8733,
+        "MAE_MW": 566.133486374197,
+        "RMSE_MW": 731.7911564440387,
+        "Bias_MW": 279.67397492757283,
+        "Underprediction_Percent": 67.45677315928089
+    },
+    "mae_improvement_over_baseline_percent": 25.421690503570154,
+    "high_demand_baseline": {
+        "observations": 1344,
+        "MAE_MW": 862.5915178571429,
+        "RMSE_MW": 1169.7769746352956,
+        "Bias_MW": 416.0677083333333,
+        "Underprediction_Percent": 65.92261904761905
+    },
+    "high_demand_frozen_model": {
+        "observations": 1344,
+        "MAE_MW": 823.5766494458561,
+        "RMSE_MW": 1017.7202885597083,
+        "Bias_MW": 728.0518996681994,
+        "Underprediction_Percent": 86.01190476190477
+    },
+    "limitations": [
+        "Toronto GFS weather represents one location",
+        "Weather series is approximately 24-hour lead",
+        "Single daily forecast issuance is not verified",
+        "27 test hours excluded due to missing IESO demand or dependent features",
+        "Model selected using repeated 2024 development validation"
+    ]
+}
