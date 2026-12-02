@@ -16,6 +16,14 @@ The interactive dashboard presents the preserved independent 2025 forecasting ev
 
 The dashboard displays historical evaluation results and does not generate live electricity demand forecasts.
 
+
+### Dashboard Preview
+
+![GridPulse dashboard showing the independent 2025 Ontario electricity demand forecasting evaluation](reports/figures/dashboard_overview.png)
+
+*GridPulse Overview dashboard displaying the independent 2025 evaluation results.*
+
+
 GridPulse is a machine learning project focused on forecasting hourly electricity demand in Ontario and examining periods of unusually high demand.
 
 The project combines historical electricity demand, archived weather forecasts, and calendar information to investigate how weather and demand patterns can improve short-term forecasting accuracy.
