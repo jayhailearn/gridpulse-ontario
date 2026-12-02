@@ -3,11 +3,41 @@
 
 ## Weather-Aware Electricity Demand Forecasting for Ontario
 
+
+
+**[Explore the Live Dashboard](https://gridpulse-ontario.streamlit.app/)**
+
+The interactive dashboard presents the preserved independent 2025 forecasting evaluation through four analytical views:
+
+- **Overview:** Overall forecasting accuracy and comparison with the previous-day baseline.
+- **Forecast Explorer:** Hourly observed demand and model predictions for selected dates.
+- **High-Demand Analysis:** Forecasting accuracy, error distribution, and underprediction during high-demand periods.
+- **Seasonal Analysis:** Monthly high-demand observations, underprediction rates, and supporting results.
+
+The dashboard displays historical evaluation results and does not generate live electricity demand forecasts.
+
 GridPulse is a machine learning project focused on forecasting hourly electricity demand in Ontario and examining periods of unusually high demand.
 
 The project combines historical electricity demand, archived weather forecasts, and calendar information to investigate how weather and demand patterns can improve short-term forecasting accuracy.
 
-The current work focuses on developing and evaluating a weather-aware forecasting model against simple historical baselines.
+The project evaluates a weather-aware Ridge Regression model against historical-demand baselines and presents the independent 2025 evaluation results through an interactive Streamlit dashboard.
+
+
+## Key Results
+
+The weather-aware Ridge Regression model was evaluated against a previous-day baseline using 8,733 eligible hourly observations from the independent 2025 test period.
+
+| Metric | Previous-Day Baseline | Weather-Aware Ridge |
+|---|---:|---:|
+| Mean absolute error (MAE) | 759.11 MW | **566.13 MW** |
+| Root mean squared error (RMSE) | 1,031.49 MW | **731.79 MW** |
+
+The Ridge model reduced overall MAE by **25.42%** relative to the previous-day baseline.
+
+During high-demand periods, the model achieved a lower MAE than the baseline (823.58 MW versus 862.59 MW), but it underestimated actual demand in **86.01%** of those observations.
+
+These results demonstrate improved average forecasting accuracy alongside a persistent underprediction limitation. The full evaluation methodology, supporting evidence, and limitations are documented below.
+
 
 ## Project Objectives
 
@@ -31,11 +61,25 @@ Historical weather information and archived Global Forecast System (GFS) forecas
 
 Toronto weather observations and forecasts were used as a proxy for weather conditions affecting Ontario's electricity demand.
 
+
 ## Tools and Technologies
 
-The current analysis uses Python, pandas, NumPy, scikit-learn, Matplotlib, and the holidays library.
+GridPulse was developed using Python 3.13 and the following technologies:
 
-Git and GitHub are used for version control. The repository includes scripts for data preparation, exploratory analysis, feature engineering, model development, and evaluation.
+| Technology | Application |
+|---|---|
+| Python | Data processing, feature engineering, modelling, and evaluation |
+| pandas and NumPy | Data preparation, manipulation, and numerical calculations |
+| scikit-learn | Ridge Regression modelling and forecasting evaluation |
+| Matplotlib | Exploratory analysis and static visualizations |
+| Plotly | Interactive forecasting and high-demand visualizations |
+| Streamlit | Interactive multipage analytics dashboard |
+| holidays | Ontario public holiday features |
+| Git and GitHub | Version control and source code management |
+
+The forecasting workflow includes scripts for data preparation, exploratory analysis, feature engineering, model development, and independent evaluation.
+
+The Streamlit dashboard provides an interactive interface for examining the preserved 2025 evaluation results. It is deployed through Streamlit Community Cloud.
 
 ## Forecasting Methodology
 
@@ -143,6 +187,65 @@ The repository includes the original independent-test results and supporting ana
 Figures illustrating the relationship between temperature and electricity demand, including seasonal effects, are available in [`reports/figures/`](reports/figures/).
 
 Source scripts for data preparation, model development, and evaluation are available in [`src/`](src/).
+
+
+## Running the Dashboard Locally
+
+The interactive dashboard can be run using the preserved independent 2025 evaluation results included in this repository. Running the dashboard does not require retraining the forecasting model or downloading the original demand and weather datasets.
+
+### Requirements
+
+- Python 3.13
+- Git
+- The Python packages listed in `requirements.txt`
+
+### Installation
+
+Clone the repository and navigate to the project directory:
+
+```bash
+git clone https://github.com/jayhailearn/gridpulse-ontario.git
+cd gridpulse-ontario
+```
+
+Create and activate a virtual environment:
+
+**Windows (PowerShell)**
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+**macOS/Linux**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Install the required dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### Launch the Dashboard
+
+From the repository root, run:
+
+```bash
+python -m streamlit run app/dashboard.py
+```
+
+Streamlit will display a local address, typically `http://localhost:8501`, where the dashboard can be opened in a web browser.
+
+The application provides four analytical pages: Overview, Forecast Explorer, High-Demand Analysis, and Seasonal Analysis.
+
+The dashboard reads the preserved predictions from `reports/independent_test/predictions_2025.csv`. These are historical evaluation outputs, not live electricity demand forecasts.
+
+Reproducing the complete modelling workflow requires additional source data and preprocessing steps, as described in the following section.
+
 
 ## Reproducibility
 
