@@ -31,3 +31,7 @@ Thumbs.db
 
 # Editor configuration
 .vscode/
+
+# Temporary dashboard development backups
+app/dashboard_backup.py
+app/dashboard_pre_navigation.py
